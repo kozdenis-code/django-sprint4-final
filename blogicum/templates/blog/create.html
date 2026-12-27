@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load django_bootstrap5 %}
+
+{% block title %}
+  {% if is_delete %}Удаление публикации{% elif is_edit %}Редактирование публикации{% else %}Новая публикация{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if is_delete %}
+    <h1>Удаление публикации</h1>
+    <p>Вы уверены, что хотите удалить публикацию «{{ post.title }}»?</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Да, удалить</button>
+      <a href="{% url 'blog:post_detail' post.id %}" class="btn btn-secondary">Отмена</a>
+    </form>
+  {% else %}
+    <h1>{% if is_edit %}Редактирование публикации{% else %}Новая публикация{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% bootstrap_form form %}
+      {% bootstrap_button button_type="submit" content="Сохранить" %}
+    </form>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% if user.is_authenticated %}
+  <h5>Добавить комментарий:</h5>
+  <form method="post" action="{% url 'blog:add_comment' post.id %}">
+    {% csrf_token %}
+    <div class="mb-3">
+      <textarea name="text" class="form-control" rows="3" placeholder="Ваш комментарий"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Отправить</button>
+  </form>
+{% endif %}
+
+<h5 class="mt-4">Комментарии ({{ comments|length }}):</h5>
+{% for comment in comments %}
+  <div class="card mb-2">
+    <div class="card-body">
+      <p class="card-text">{{ comment.text }}</p>
+      <p class="text-muted">
+        {{ comment.author.username }}, {{ comment.created_at|date:"d E Y H:i" }}
+        {% if user == comment.author %}
+          | <a class="btn btn-sm text-muted" href="{% url 'blog:edit_comment' post.id comment.id %}">Редактировать</a>
+          | <a class="btn btn-sm text-muted" href="{% url 'blog:delete_comment' post.id comment.id %}">Удалить</a>
+        {% endif %}
+      </p>
+    </div>
+  </div>
+{% endfor %}

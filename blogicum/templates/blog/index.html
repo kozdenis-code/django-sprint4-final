@@ -1,12 +1,29 @@
 {% extends "base.html" %}
+
 {% block title %}
   Лента записей
 {% endblock %}
+
 {% block content %}
-  <h1 class="mb-5">Лента записей</h1>
-  {% for post in post_list %}
-    <article class="mb-5">
-      {% include "includes/post_card.html" %}
+  <h1>Лента записей</h1>
+  {% for post in page_obj %}
+    <article class="mb-4">
+      <p>
+        {{ post.pub_date|date:"d E Y" }} | {% if post.location %}{{ post.location }}{% else %}Планета Земля{% endif %}<br>
+        <small>От автора @{{ post.author.username }} в категории
+          {% include "includes/category_link.html" %}
+        </small>
+      </p>
+      {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-fluid mb-2">
+      {% endif %}
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.text|linebreaksbr }}</p>
+      <a href="{% url 'blog:post_detail' post.id %}">Читать полный текст</a>
+      <span class="text-muted">({{ post.comments.count }})</span>
     </article>
+    <hr>
   {% endfor %}
+
+  {% include "includes/pagination.html" %}
 {% endblock %}
